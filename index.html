@@ -2,68 +2,37 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mavi Rota: Denizcilik, Dalga & Sörf Radarı</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c4a6e' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/mistral-theme.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Mavi Rota: Denizcilik, Dalga &amp; Sörf Radarı — VibeCodedApps Standalone</title>
+  <!-- Self-Hosted Local Fonts (KVKK m.9 & GDPR Art. 44 — Zero External Font CDN) -->
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <!-- Precompiled Tailwind CSS + MK Studio Mistral Theme -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="stylesheet" href="css/mistral-theme.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E2028'/%3E%3Cstop offset='100%25' stop-color='%23090A0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23bg)' stroke='%232E323E' stroke-width='1.5'/%3E%3Cpath d='M7.5 27.5V12.5H10.6L14.5 20.2L18.4 12.5H21.5V27.5H18.6V17.6L15.4 23.8H13.6L10.4 17.6V27.5H7.5Z' fill='%23FFFFFF'/%3E%3Cpath d='M24.2 27.5V12.5H27.2V19.2L32.8 12.5H36.5L30.5 19.4L36.8 27.5H33.1L28.4 21.3L27.2 22.7V27.5H24.2Z' fill='%23FFFFFF'/%3E%3Ccircle cx='35.2' cy='9.2' r='2' fill='%23FA520F'/%3E%3C/svg%3E">
+  <script>
+    window.__VIBE_STANDALONE__ = true;
+    window.__VIBE_APP_ID__ = "deniz-dalga";
+  </script>
+  <script src="js/vibe-runtime.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <style>
-    :root {
-      --mistral-ink: #1c1917;
-      --mistral-slate: #78716c;
-      --mistral-stone: #a8a29e;
-      --mistral-hairline: #e7e5e4;
-      --mistral-cream: #f5f5f4;
-      --mistral-cream-deeper: #e7e5e4;
-      --mistral-cream-light: #fafaf9;
-      --mistral-beige-deep: #d6d3d1;
-      --mistral-orange: #fa520f;
-      --mistral-orange-deep: #e04400;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #fafaf9;
-      color: var(--mistral-ink);
-    }
-    h1, h2, h3, .font-editorial {
-      font-family: 'Newsreader', serif;
-    }
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
-    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
-    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
-    .text-mistral-ink { color: var(--mistral-ink); }
-    .text-mistral-slate { color: var(--mistral-slate); }
-    .text-mistral-stone { color: var(--mistral-stone); }
-    .text-mistral-orange { color: var(--mistral-orange); }
-    .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .border-mistral-beige-deep { border-color: var(--mistral-beige-deep); }
-    .border-mistral-orange { border-color: var(--mistral-orange); }
-  </style>
 </head>
-<body class="p-4 sm:p-8">
-  <div class="max-w-6xl mx-auto">
-    const content = `
-      <!-- Üst Başlık & Navigasyon -->
-      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<body class="bg-mistral-canvas text-mistral-ink min-h-screen flex flex-col antialiased selection:bg-mistral-orange selection:text-white">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+<!-- Üst Başlık & Navigasyon -->
+      <div class="vibe-page-header mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-0.5 rounded-full bg-mistral-cream text-mistral-ink border border-mistral-beige-deep text-xs font-semibold">Coğrafya, Doğa & Çevre</span>
+            
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-50 border border-orange-200 text-mistral-orange text-[11px] font-mono font-bold">Coğrafya & Çevre</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-normal font-editorial tracking-tight mt-1.5 text-mistral-ink flex items-center gap-2">
-            <span>🌊</span> Mavi Rota: Denizcilik, Dalga & Sörf Radarı
-          </h1>
+          <div class="flex items-center gap-3.5 mt-2"><span class="vibe-header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span><h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-mistral-ink font-editorial">Mavi Rota: Denizcilik, Dalga & Sörf Radarı</h1></div>
           <p class="text-mistral-slate text-sm mt-0.5 font-normal">
             Open-Meteo Marine API ile Ege, Akdeniz ve Karadeniz kıyılarında canlı dalga boyu, periyot, rüzgar dalgası ve sörf uygunluğu.
           </p>
         </div>
 
         <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink shadow-xs">
-          <span class="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
           <span class="font-medium" id="marine-status-badge">Deniz Telemetrisi Açık</span>
         </div>
       </div>
@@ -73,15 +42,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div class="sm:col-span-8">
             <select id="select-spot" onchange="onSpotChange()" class="w-full px-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
-              <option value="alacati" selected>🏄‍♂️ Alaçatı Sörf Koyu (İzmir / Ege)</option>
-              <option value="bodrum">⛵ Bodrum Yalıkavak (Muğla / Güney Ege)</option>
-              <option value="kas">🤿 Kaş / Kaputaş Kıyısı (Antalya / Akdeniz)</option>
-              <option value="bozcaada">🍇 Bozcaada Ayazma Koyu (Çanakkale / Kuzey Ege)</option>
-              <option value="sile">🌊 Şile & Karadeniz Kıyıları (İstanbul / Karadeniz)</option>
-              <option value="antalya">🏖️ Antalya Konyaaltı Körfezi (Akdeniz)</option>
-              <option value="datca">🌅 Datça Palamutbükü (Ege-Akdeniz Birleşimi)</option>
-              <option value="cesme">🏊‍♂️ Çeşme Ilıca Plajı (İzmir)</option>
-              <option value="fethiye">🛶 Fethiye Ölüdeniz Lagünü (Muğla)</option>
+              <option value="alacati" selected>‍ Alaçatı Sörf Koyu (İzmir / Ege)</option>
+              <option value="bodrum">Bodrum Yalıkavak (Muğla / Güney Ege)</option>
+              <option value="kas">Kaş / Kaputaş Kıyısı (Antalya / Akdeniz)</option>
+              <option value="bozcaada">Bozcaada Ayazma Koyu (Çanakkale / Kuzey Ege)</option>
+              <option value="sile">Şile & Karadeniz Kıyıları (İstanbul / Karadeniz)</option>
+              <option value="antalya">Antalya Konyaaltı Körfezi (Akdeniz)</option>
+              <option value="datca">Datça Palamutbükü (Ege-Akdeniz Birleşimi)</option>
+              <option value="cesme">‍ Çeşme Ilıca Plajı (İzmir)</option>
+              <option value="fethiye">Fethiye Ölüdeniz Lagünü (Muğla)</option>
             </select>
           </div>
           <div class="sm:col-span-4 flex gap-2">
@@ -89,7 +58,7 @@
               type="button" 
               onclick="refreshMarineData()" 
               class="w-full py-2.5 px-4 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white font-medium text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
-              <span>🔄</span> Dalga Durumunu Yenile
+              <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> Dalga Durumunu Yenile
             </button>
           </div>
         </div>
@@ -97,11 +66,11 @@
         <!-- Hızlı Kıyı Hapları -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Popüler Noktalar:</span>
-          <button onclick="setSpot('alacati')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🏄‍♂️ Alaçatı</button>
-          <button onclick="setSpot('bodrum')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">⛵ Bodrum</button>
-          <button onclick="setSpot('kas')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🤿 Kaş</button>
-          <button onclick="setSpot('sile')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🌊 Şile</button>
-          <button onclick="setSpot('bozcaada')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">🍇 Bozcaada</button>
+          <button onclick="setSpot('alacati')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">‍Alaçatı</button>
+          <button onclick="setSpot('bodrum')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bodrum</button>
+          <button onclick="setSpot('kas')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Kaş</button>
+          <button onclick="setSpot('sile')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Şile</button>
+          <button onclick="setSpot('bozcaada')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bozcaada</button>
         </div>
       </div>
 
@@ -125,7 +94,7 @@
             <!-- Aktivite & Güvenlik Tavsiyesi -->
             <div class="p-4 rounded-xl bg-mistral-cream border border-mistral-beige-deep text-left text-xs text-mistral-slate space-y-2">
               <div class="font-bold text-mistral-ink flex items-center gap-1.5">
-                <span>⚓</span> Deniz & Sörf Uygunluğu
+                <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span> Deniz & Sörf Uygunluğu
               </div>
               <p id="txt-marine-advice" class="leading-relaxed">
                 Deniz çarşaf gibi. Yüzme, kano, SUP ve aile aktiviteleri için son derece ideal.
@@ -179,7 +148,7 @@
           <!-- Denizcilik Rehber Kartı -->
           <div class="p-5 rounded-xl bg-mistral-cream-light border border-mistral-beige-deep text-xs text-mistral-slate space-y-2">
             <div class="font-bold text-mistral-ink flex items-center gap-1.5">
-              <span>🏄‍♀️</span> Sörfçüler ve Yelkenciler İçin İpucu
+              <span>‍</span> Sörfçüler ve Yelkenciler İçin İpucu
             </div>
             <p class="leading-relaxed">
               <strong>Dalga Periyodu (Period):</strong> Periyot süresi ne kadar uzunsa (örn: 8-12 saniye), dalgalar o kadar düzenli, güçlü ve sörf için kalitelidir. Kısa periyotlu dalgalar (2-4 saniye) genellikle yerel rüzgarın yarattığı düzensiz yüzey çalkantısını gösterir.
@@ -187,12 +156,15 @@
           </div>
         </div>
       </div>
-  </div>
+  </main>
 
-  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
-    <p><a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">VibeCodedApps</a> projesinin parçası • Açık Kaynak Standalone Sürüm • Veriler: <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">Open-Meteo Marine API</a></p>
+  <div class="sunset-stripe mt-auto"></div>
+  <footer class="bg-mistral-cream border-t border-mistral-beige-deep py-5 px-4 sm:px-6 text-mistral-slate text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>MK Studio · Zero-Backend Standalone Edition (Veriler yalnızca tarayıcınızda saklanır)</span>
+      <a href="https://github.com/melihkarasu/VibeCodedApps" target="_blank" rel="noopener noreferrer" class="hover:text-mistral-orange transition font-medium">VibeCodedApps Monorepo &rarr;</a>
+    </div>
   </footer>
-
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
