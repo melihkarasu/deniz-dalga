@@ -41,7 +41,7 @@
       <div class="p-6 rounded-2xl bg-white border border-mistral-hairline shadow-sm mb-8 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div class="sm:col-span-8">
-            <select id="select-spot" onchange="onSpotChange()" class="w-full px-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
+            <select id="select-spot" data-vibe-onchange="onSpotChange" class="w-full px-4 py-2.5 rounded-lg bg-white border border-mistral-hairline text-sm text-mistral-ink font-medium focus:outline-none focus:border-mistral-orange transition">
               <option value="alacati" selected>‍ Alaçatı Sörf Koyu (İzmir / Ege)</option>
               <option value="bodrum">Bodrum Yalıkavak (Muğla / Güney Ege)</option>
               <option value="kas">Kaş / Kaputaş Kıyısı (Antalya / Akdeniz)</option>
@@ -56,7 +56,7 @@
           <div class="sm:col-span-4 flex gap-2">
             <button 
               type="button" 
-              onclick="refreshMarineData()" 
+              data-vibe-onclick="refreshMarineData" 
               class="w-full py-2.5 px-4 rounded-md bg-mistral-orange hover:bg-mistral-orange-deep text-white font-medium text-xs transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
               <span><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span> Dalga Durumunu Yenile
             </button>
@@ -66,11 +66,11 @@
         <!-- Hızlı Kıyı Hapları -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-mistral-hairline text-xs">
           <span class="text-mistral-stone font-medium mr-1">Popüler Noktalar:</span>
-          <button onclick="setSpot('alacati')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">‍Alaçatı</button>
-          <button onclick="setSpot('bodrum')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bodrum</button>
-          <button onclick="setSpot('kas')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Kaş</button>
-          <button onclick="setSpot('sile')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Şile</button>
-          <button onclick="setSpot('bozcaada')" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bozcaada</button>
+          <button data-vibe-onclick="setSpot|s:YWxhY2F0aQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">‍Alaçatı</button>
+          <button data-vibe-onclick="setSpot|s:Ym9kcnVt" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bodrum</button>
+          <button data-vibe-onclick="setSpot|s:a2Fz" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Kaş</button>
+          <button data-vibe-onclick="setSpot|s:c2lsZQ==" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Şile</button>
+          <button data-vibe-onclick="setSpot|s:Ym96Y2FhZGE=" class="px-2.5 py-1 rounded-md text-mistral-ink font-boldbg-mistral-cream hover:bg-mistral-cream-deeper text-mistral-ink border border-mistral-beige-deep transition">Bozcaada</button>
         </div>
       </div>
 
